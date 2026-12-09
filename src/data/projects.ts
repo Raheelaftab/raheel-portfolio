@@ -1,168 +1,146 @@
-export type ProjectCategory =
-  | "Frontend"
-  | "Full-stack"
-  | "AI"
-  | "SaaS"
-  | "Backend"
-  | "UI Components";
+export type ProjectCategory = "Full-stack" | "Next.js" | ".NET";
+
+export type TechDecision = {
+  title: string;
+  detail: string;
+};
 
 export type PortfolioProject = {
   slug: string;
   title: string;
   summary: string;
+  status?: string;
   categories: ProjectCategory[];
   techStack: string[];
   problem: string;
-  role: string;
-  targetUsers: string;
   keyFeatures: string[];
   architecture: {
     frontend: string;
     backend: string;
-    database: string;
+    data: string;
   };
-  testing: string;
-  deployment: string;
-  challenges: string;
+  techDecisions: TechDecision[];
   learnings: string;
-  futureImprovements: string;
-  liveDemo: string;
-  github: string;
+  github?: string;
+  liveDemo?: string;
+  availabilityNote?: string;
 };
 
 export const projectCategories: ProjectCategory[] = [
-  "Frontend",
   "Full-stack",
-  "AI",
-  "SaaS",
-  "Backend",
-  "UI Components",
+  "Next.js",
+  ".NET",
 ];
 
 export const projects: PortfolioProject[] = [
   {
-    slug: "ai-website-analyzer",
-    title: "AI Website Analyzer SaaS",
+    slug: "daily-compass",
+    title: "Daily Compass",
     summary:
-      "A SaaS platform that scans business websites and produces AI-driven recommendations across performance, SEO, accessibility, and UX.",
-    categories: ["Full-stack", "AI", "SaaS"],
+      "A personal productivity and finance app combining daily task planning, Top 3 focus, timers, weekly reviews, budgeting, a Telegram bot, PWA support, and an MCP server so an AI assistant can read and update data.",
+    categories: ["Full-stack", "Next.js"],
     techStack: [
-      "Next.js",
-      "React",
+      "Next.js 16 App Router",
       "TypeScript",
-      "Tailwind CSS",
-      "ASP.NET Core API",
-      "SQL Server",
-      "Azure OpenAI",
+      "Tailwind",
+      "shadcn/ui",
+      "Drizzle ORM",
+      "Neon Postgres",
+      "Zod",
+      "Recharts",
+      "Vercel",
     ],
     problem:
-      "Small and mid-sized businesses struggle to diagnose why their websites underperform without expensive consulting.",
-    role: "Product engineer handling frontend architecture, backend API design, and deployment.",
-    targetUsers: "Business owners, agencies, and growth teams.",
+      "Managing daily priorities, focus sessions, weekly reflections, and personal budgets across separate tools creates friction and scattered context. I wanted a single private workspace designed around my daily routine—accessible on mobile as a PWA, via Telegram for quick capture, and programmatically by an AI assistant.",
     keyFeatures: [
-      "Website URL scan with multi-score diagnostics",
-      "Performance, SEO, accessibility, and security baselines",
-      "AI recommendations dashboard",
-      "PDF export for shareable reports",
+      "Daily task management with Top 3 priorities and focus timers",
+      "Structured weekly review workflow to reflect and plan ahead",
+      "Personal finance module with category budgets, credit cards, and monthly plans",
+      "Telegram bot integration for fast capture and updates on the go",
+      "Installable Progressive Web App (PWA) experience",
+      "MCP (Model Context Protocol) server allowing an AI assistant to securely read and update tasks and finance records",
     ],
     architecture: {
-      frontend: "Next.js App Router with modular section components and dashboard views.",
+      frontend:
+        "Next.js 16 App Router with TypeScript, Tailwind CSS, shadcn/ui components, Recharts visualizations, and PWA manifest/service worker support.",
       backend:
-        "ASP.NET Core REST API for scan orchestration and recommendation generation.",
-      database: "SQL Server for report history and user-level project tracking.",
+        "Next.js Route Handlers and Server Actions validated with Zod, plus a dedicated MCP endpoint and Telegram webhook handler.",
+      data: "Neon serverless PostgreSQL modeled with Drizzle ORM for type-safe queries, migrations, and relational integrity across tasks, reviews, and financial accounts.",
     },
-    testing: "Manual QA plus API contract validation and integration smoke checks.",
-    deployment: "Vercel for frontend and Azure App Service for API layer.",
-    challenges:
-      "Balancing scan depth with response times while keeping recommendations actionable.",
+    techDecisions: [
+      {
+        title: "MCP Endpoint for AI Assistant Integration",
+        detail:
+          "Exposed a typed Model Context Protocol endpoint backed by the same Zod-validated domain logic as the web UI, enabling an AI assistant to query and update tasks, reviews, and budget items safely.",
+      },
+      {
+        title: "Authentication with bcrypt & jose JWT Cookies",
+        detail:
+          "Implemented single-user authentication using bcrypt password hashing and HTTP-only signed JWT cookies via jose, keeping session handling lightweight, stateless, and compatible with edge/serverless runtimes.",
+      },
+      {
+        title: "Consistent Timezone Handling",
+        detail:
+          "Standardized date boundaries for daily Top 3 lists, streaks, and weekly reviews by anchoring user-local calendar dates separately from UTC timestamps so late-night entries never roll over into the wrong day.",
+      },
+    ],
     learnings:
-      "Prompt design quality directly impacts recommendation usefulness more than model choice alone.",
-    futureImprovements:
-      "Add scheduled rescans, competitor benchmarking, and collaboration comments.",
-    liveDemo: "https://example.com/ai-website-analyzer",
-    github: "https://github.com/your-username/ai-website-analyzer",
+      "Sharing Zod schemas and domain services across the web app, Telegram bot, and MCP server kept behavior consistent and prevented duplicated validation rules. Explicit timezone handling early in schema design also eliminated subtle off-by-one-day bugs in daily and weekly views.",
+    github: "https://github.com/Raheelaftab/daily-compass",
+    availabilityNote: "Private single-user app (source code available on GitHub; no public demo).",
   },
   {
-    slug: "restaurant-booking-payments",
-    title: "Restaurant Booking & Payment Platform",
+    slug: "tire-ecommerce",
+    title: "Tire E-commerce Platform",
     summary:
-      "A booking and payment platform for small restaurants and service businesses with customer and owner dashboards.",
-    categories: ["Full-stack", "SaaS", "Backend"],
+      "An online tire store where customers search by vehicle (make, model, and year) to view OEM-fit tire sizes, browse compatible tires, and check out, paired with an admin area for markup rules and price overrides.",
+    status: "In progress",
+    categories: ["Full-stack", ".NET", "Next.js"],
     techStack: [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "ASP.NET Core",
-      "Stripe",
-      "PostgreSQL",
-    ],
-    problem:
-      "Small businesses need affordable online booking with integrated payments and simple admin workflows.",
-    role: "End-to-end developer for UX flows, payment integration, and backend services.",
-    targetUsers: "Local restaurants and appointment-based service owners.",
-    keyFeatures: [
-      "Business profile and menu/services pages",
-      "Booking form with confirmations",
-      "Stripe test-mode payment processing",
-      "Owner dashboard with booking and payment history",
-    ],
-    architecture: {
-      frontend: "Composable booking and dashboard screens built in Next.js.",
-      backend:
-        "ASP.NET Core APIs for booking lifecycle, payment confirmation, and admin reports.",
-      database:
-        "PostgreSQL relational schema for businesses, bookings, and transactions.",
-    },
-    testing: "Checkout edge cases tested with Stripe test cards and end-to-end booking scenarios.",
-    deployment: "Vercel frontend with cloud-hosted API and managed database.",
-    challenges:
-      "Handling payment-state consistency between Stripe webhooks and booking status updates.",
-    learnings:
-      "Clear state transitions simplify reconciliation and reduce support tickets.",
-    futureImprovements:
-      "Add SMS reminders, waitlist automation, and multi-location support.",
-    liveDemo: "https://example.com/restaurant-booking",
-    github: "https://github.com/your-username/restaurant-booking-platform",
-  },
-  {
-    slug: "enterprise-task-dashboard",
-    title: "Enterprise Task Management Dashboard",
-    summary:
-      "A role-based task and sprint visibility dashboard with Kanban workflows, analytics, and real-time team collaboration.",
-    categories: ["Frontend", "Full-stack", "Backend"],
-    techStack: [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "ASP.NET Core",
-      "SignalR",
+      ".NET 10",
+      "ASP.NET Core Web API",
+      "Clean Architecture",
+      "Entity Framework Core",
       "SQL Server",
+      "Next.js",
+      "TypeScript",
     ],
     problem:
-      "Teams need transparent sprint execution and cleaner communication across product and engineering.",
-    role: "Frontend lead with backend collaboration for API and realtime event architecture.",
-    targetUsers: "Engineering teams, product managers, and delivery leads.",
+      "Buying tires online is error-prone when shoppers do not know their exact tire dimensions. Customers need a reliable vehicle-first lookup (make, model, year) that maps to OEM-fit sizes, while store operators need flexible pricing control through configurable markup rules and product-level overrides.",
     keyFeatures: [
-      "Kanban board with status workflows",
-      "Task assignment, comments, and notifications",
-      "Team dashboard with charts and sprint views",
-      "Role-based access and permissioned actions",
+      "Vehicle fitment search by make, model, and year returning OEM-fit tire sizes",
+      "Tire catalog browsing filtered by compatible fitment sizes and specifications",
+      "End-to-end cart and checkout flow",
+      "Admin area for managing tiered markup rules and manual price overrides",
+      "External vehicle and tire-size API integration with response caching and a call budget guard",
+      "Sample-data mode isolated strictly to development environments",
     ],
     architecture: {
-      frontend: "State-driven React UI with modular board, detail, and analytics components.",
+      frontend:
+        "Next.js and TypeScript storefront and admin interface with typed API clients for vehicle fitment lookup, catalog browsing, checkout, and pricing management.",
       backend:
-        "ASP.NET Core API with SignalR for task updates and notification events.",
-      database: "SQL Server normalized model for projects, sprints, tasks, and activity logs.",
+        ".NET 10 ASP.NET Core Web API structured with Clean Architecture, separating domain pricing/fitment rules, application use cases, and external provider integrations.",
+      data: "SQL Server accessed through Entity Framework Core for catalog records, orders, markup rules, price overrides, and cached fitment lookups.",
     },
-    testing: "Component-level tests plus API integration tests and manual sprint workflow checks.",
-    deployment: "Containerized services with CI/CD pipelines to cloud environments.",
-    challenges:
-      "Keeping realtime updates predictable while preserving auditability and role boundaries.",
+    techDecisions: [
+      {
+        title: "External Vehicle & Tire-Size API with Caching and Call Budget Guard",
+        detail:
+          "Wrapped the third-party fitment API behind an application-layer gateway that caches make/model/year lookups and enforces a strict call budget guard to control external API costs and protect against traffic spikes.",
+      },
+      {
+        title: "Clean Architecture in .NET 10",
+        detail:
+          "Isolated pricing calculations, markup rule precedence, and override logic inside the domain and application layers so business rules can be tested independently of EF Core and external HTTP providers.",
+      },
+      {
+        title: "Development-Only Sample-Data Mode",
+        detail:
+          "Built a toggleable sample-data provider gated strictly to development environments so local UI and checkout flows can be exercised without consuming live third-party API quota.",
+      },
+    ],
     learnings:
-      "Explicit domain events and optimistic UI patterns significantly improve responsiveness.",
-    futureImprovements:
-      "Introduce workload forecasting and cross-team dependency mapping.",
-    liveDemo: "https://example.com/enterprise-task-dashboard",
-    github: "https://github.com/your-username/enterprise-task-dashboard",
+      "Designing external API integrations with caching and explicit budget guards from day one keeps development predictable and prevents runaway third-party costs. Keeping pricing rules and overrides cleanly separated in the domain layer also makes complex margin logic straightforward to reason about and extend.",
+    availabilityNote: "Currently in progress; private repository.",
   },
 ];

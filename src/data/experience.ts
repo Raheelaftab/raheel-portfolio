@@ -1,44 +1,27 @@
-export type Achievement = {
-  title: string;
-  metric: string;
-  description: string;
+export type ExperienceHighlight = {
+  id: string;
+  text: string;
 };
 
-export const achievements: Achievement[] = [
+export const experienceHighlights: ExperienceHighlight[] = [
   {
-    title: "Led cross-functional delivery",
-    metric: "Led a team of 5 developers",
-    description:
-      "Drove architecture decisions, sprint planning, and quality standards for enterprise features.",
+    id: "team-delivery",
+    text: "Led a 6-person development team to deliver a critical enterprise application 2 weeks ahead of schedule with zero post-launch issues.",
   },
   {
-    title: "Delivered ahead of schedule",
-    metric: "Critical application shipped 3 weeks early",
-    description:
-      "Reduced delivery risk with clearer scope slicing and predictable release management.",
+    id: "legacy-migration",
+    text: "Migrated legacy ASP.NET MVC applications to .NET Core and React, reducing code complexity and improving maintainability.",
   },
   {
-    title: "Modernized legacy platform",
-    metric: "Migrated ASP.NET MVC to .NET Core + React",
-    description:
-      "Improved maintainability and enabled faster feature iteration across teams.",
+    id: "cicd-automation",
+    text: "Automated CI/CD deployments with Azure DevOps.",
   },
   {
-    title: "Simplified engineering velocity",
-    metric: "Reduced codebase complexity by ~40%",
-    description:
-      "Introduced modular frontend patterns and reusable backend service layers.",
+    id: "fullstack-integration",
+    text: "Built Angular and React front ends integrated with ASP.NET Core REST APIs.",
   },
   {
-    title: "Accelerated releases",
-    metric: "Deployment time cut to under 15 minutes",
-    description:
-      "Automated build and release stages with CI/CD workflows in Azure DevOps.",
-  },
-  {
-    title: "Improved engagement",
-    metric: "Bounce rate improved by 25%",
-    description:
-      "Redesigned UI flows for clarity and speed, resulting in stronger user retention.",
+    id: "mentorship",
+    text: "Led code reviews and mentored junior developers.",
   },
 ];

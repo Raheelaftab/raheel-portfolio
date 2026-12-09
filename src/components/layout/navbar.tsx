@@ -36,7 +36,7 @@ export function Navbar() {
           {personalInfo.name}
         </Link>
 
-        <nav className="hidden items-center gap-6 md:flex">
+        <nav className="hidden items-center gap-5 md:flex">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -54,7 +54,7 @@ export function Navbar() {
             href={socialLinks.github}
             target="_blank"
             rel="noreferrer"
-            className="text-sm text-muted-foreground hover:text-foreground"
+            className="text-sm text-muted-foreground transition hover:text-foreground"
           >
             GitHub
           </a>
@@ -62,9 +62,15 @@ export function Navbar() {
             href={socialLinks.linkedin}
             target="_blank"
             rel="noreferrer"
-            className="text-sm text-muted-foreground hover:text-foreground"
+            className="text-sm text-muted-foreground transition hover:text-foreground"
           >
             LinkedIn
+          </a>
+          <a
+            href={socialLinks.email}
+            className="text-sm text-muted-foreground transition hover:text-foreground"
+          >
+            Email
           </a>
           <ThemeToggle />
         </nav>
@@ -99,12 +105,12 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <div className="flex items-center gap-4 pt-1">
+            <div className="flex flex-wrap items-center gap-4 pt-1">
               <a
                 href={socialLinks.github}
                 target="_blank"
                 rel="noreferrer"
-                className="text-sm text-muted-foreground hover:text-foreground"
+                className="text-sm text-muted-foreground transition hover:text-foreground"
               >
                 GitHub
               </a>
@@ -112,9 +118,15 @@ export function Navbar() {
                 href={socialLinks.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="text-sm text-muted-foreground hover:text-foreground"
+                className="text-sm text-muted-foreground transition hover:text-foreground"
               >
                 LinkedIn
+              </a>
+              <a
+                href={socialLinks.email}
+                className="text-sm text-muted-foreground transition hover:text-foreground"
+              >
+                Email
               </a>
             </div>
           </div>

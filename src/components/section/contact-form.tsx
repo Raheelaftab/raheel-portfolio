@@ -65,7 +65,7 @@ export function ContactForm() {
         </label>
         <Input
           id="email"
-          placeholder="you@example.com"
+          placeholder="Your email address"
           aria-invalid={errors.email ? "true" : "false"}
           aria-describedby={errors.email ? "email-error" : undefined}
           {...register("email")}

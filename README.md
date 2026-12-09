@@ -50,7 +50,7 @@ npm run build
 
 - Replace placeholder social/profile links in `src/lib/site.ts`
 - Add real project demo/GitHub links in `src/data/projects.ts`
-- Add `public/resume.pdf`
+- Add `public/Raheel_Aftab_Resume.pdf`
 - Add real project screenshots under `public/`
 
 ## SEO and Accessibility
@@ -66,7 +66,7 @@ npm run build
 1. Push this repo to GitHub.
 2. Import project into Vercel.
 3. Set environment variable:
-   - `NEXT_PUBLIC_SITE_URL=https://your-domain.com`
+   - `NEXT_PUBLIC_SITE_URL=https://raheel-portfolio-omega.vercel.app`
 4. Deploy and verify:
    - Home, About, Projects, Resume, Contact routes
    - Project detail pages

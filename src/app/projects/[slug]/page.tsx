@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
 import { projects } from "@/data/projects";
 import { siteConfig } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 type ProjectDetailsPageProps = {
   params: Promise<{ slug: string }>;
@@ -52,98 +55,124 @@ export default async function ProjectDetailsPage({
 
   return (
     <div className="space-y-8">
-      <section className="space-y-3">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-          {project.title}
-        </h1>
+      <div>
+        <Link
+          href="/projects"
+          className="text-sm text-muted-foreground underline-offset-4 transition hover:text-foreground hover:underline"
+        >
+          ← Back to Projects
+        </Link>
+      </div>
+
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-center gap-3">
+          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+            {project.title}
+          </h1>
+          {project.status ? (
+            <Badge variant="outline">{project.status}</Badge>
+          ) : null}
+        </div>
         <p className="max-w-3xl text-muted-foreground">{project.summary}</p>
         <div className="flex flex-wrap gap-2">
-          {project.categories.map((category) => (
-            <Badge key={category}>{category}</Badge>
+          {project.techStack.map((tech) => (
+            <Badge key={tech} variant="secondary">
+              {tech}
+            </Badge>
           ))}
         </div>
+        {project.availabilityNote ? (
+          <p className="text-sm text-muted-foreground">
+            {project.availabilityNote}
+          </p>
+        ) : null}
       </section>
 
-      <section className="grid gap-6 md:grid-cols-2">
-        <div className="space-y-3">
-          <h2 className="text-xl font-semibold">Problem Statement</h2>
-          <p className="text-sm text-muted-foreground">{project.problem}</p>
-        </div>
-        <div className="space-y-3">
-          <h2 className="text-xl font-semibold">Role & Users</h2>
-          <p className="text-sm text-muted-foreground">{project.role}</p>
-          <p className="text-sm text-muted-foreground">
-            Target users: {project.targetUsers}
-          </p>
-        </div>
+      <section className="space-y-3 rounded-lg border p-5">
+        <h2 className="text-xl font-semibold">Problem</h2>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          {project.problem}
+        </p>
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-semibold">Key Features</h2>
-        <ul className="list-disc space-y-1 pl-5 text-sm text-muted-foreground">
+        <h2 className="text-xl font-semibold">Features</h2>
+        <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
           {project.keyFeatures.map((feature) => (
             <li key={feature}>{feature}</li>
           ))}
         </ul>
       </section>
 
-      <section className="grid gap-6 md:grid-cols-3">
-        <div className="space-y-2 rounded-lg border p-4">
-          <h3 className="font-semibold">Frontend Architecture</h3>
-          <p className="text-sm text-muted-foreground">
-            {project.architecture.frontend}
-          </p>
-        </div>
-        <div className="space-y-2 rounded-lg border p-4">
-          <h3 className="font-semibold">Backend Architecture</h3>
-          <p className="text-sm text-muted-foreground">
-            {project.architecture.backend}
-          </p>
-        </div>
-        <div className="space-y-2 rounded-lg border p-4">
-          <h3 className="font-semibold">Database Design</h3>
-          <p className="text-sm text-muted-foreground">
-            {project.architecture.database}
-          </p>
-        </div>
-      </section>
-
-      <section className="grid gap-6 md:grid-cols-2">
-        <div className="space-y-2 rounded-lg border p-4">
-          <h3 className="font-semibold">Testing Approach</h3>
-          <p className="text-sm text-muted-foreground">{project.testing}</p>
-        </div>
-        <div className="space-y-2 rounded-lg border p-4">
-          <h3 className="font-semibold">Deployment Approach</h3>
-          <p className="text-sm text-muted-foreground">{project.deployment}</p>
+      <section className="space-y-4">
+        <h2 className="text-xl font-semibold">Architecture</h2>
+        <div className="grid gap-4 md:grid-cols-3">
+          <div className="space-y-2 rounded-lg border p-4">
+            <h3 className="font-semibold">Frontend</h3>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              {project.architecture.frontend}
+            </p>
+          </div>
+          <div className="space-y-2 rounded-lg border p-4">
+            <h3 className="font-semibold">Backend</h3>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              {project.architecture.backend}
+            </p>
+          </div>
+          <div className="space-y-2 rounded-lg border p-4">
+            <h3 className="font-semibold">Data</h3>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              {project.architecture.data}
+            </p>
+          </div>
         </div>
       </section>
 
-      <section className="grid gap-6 md:grid-cols-3">
-        <div className="space-y-2 rounded-lg border p-4">
-          <h3 className="font-semibold">Challenges</h3>
-          <p className="text-sm text-muted-foreground">{project.challenges}</p>
-        </div>
-        <div className="space-y-2 rounded-lg border p-4">
-          <h3 className="font-semibold">What I Learned</h3>
-          <p className="text-sm text-muted-foreground">{project.learnings}</p>
-        </div>
-        <div className="space-y-2 rounded-lg border p-4">
-          <h3 className="font-semibold">Future Improvements</h3>
-          <p className="text-sm text-muted-foreground">
-            {project.futureImprovements}
-          </p>
+      <section className="space-y-4">
+        <h2 className="text-xl font-semibold">Technical Decisions</h2>
+        <div className="grid gap-4 md:grid-cols-3">
+          {project.techDecisions.map((decision) => (
+            <div key={decision.title} className="space-y-2 rounded-lg border p-4">
+              <h3 className="font-semibold">{decision.title}</h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                {decision.detail}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
 
-      <section className="flex flex-wrap gap-4">
-        <a href={project.liveDemo} target="_blank" rel="noreferrer" className="text-sm">
-          Live Demo
-        </a>
-        <a href={project.github} target="_blank" rel="noreferrer" className="text-sm">
-          GitHub
-        </a>
+      <section className="space-y-3 rounded-lg border p-5">
+        <h2 className="text-xl font-semibold">What I Learned</h2>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          {project.learnings}
+        </p>
       </section>
+
+      {project.github || project.liveDemo ? (
+        <section className="flex flex-wrap gap-3">
+          {project.github ? (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noreferrer"
+              className={cn(buttonVariants({ variant: "outline" }))}
+            >
+              View Source on GitHub
+            </a>
+          ) : null}
+          {project.liveDemo ? (
+            <a
+              href={project.liveDemo}
+              target="_blank"
+              rel="noreferrer"
+              className={buttonVariants()}
+            >
+              Live Demo
+            </a>
+          ) : null}
+        </section>
+      ) : null}
     </div>
   );
 }

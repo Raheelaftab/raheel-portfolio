@@ -1,12 +1,14 @@
 export const siteConfig = {
-  name: "Raheel Aftab Portfolio",
+  name: "Raheel Aftab | Senior Full-Stack Developer",
   description:
-    "Senior Frontend-Focused Full-Stack Developer building modern frontend applications with React, TypeScript, and Next.js, backed by ASP.NET Core and Azure delivery.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com",
+    "Senior Full-Stack Developer with 8+ years of experience building scalable web applications with Angular, React, Next.js, ASP.NET Core, and Azure.",
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    "https://raheel-portfolio-omega.vercel.app",
   ogImage: "/opengraph-image",
-  email: "raheel.aftab.dev@gmail.com",
+  email: "raheel.aftab9@gmail.com",
   links: {
-    github: "https://github.com/your-username",
-    linkedin: "https://www.linkedin.com/in/your-linkedin",
+    github: "https://github.com/Raheelaftab",
+    linkedin: "https://www.linkedin.com/in/raheel-aftab-b19148bb/",
   },
 } as const;
